@@ -21,6 +21,8 @@ def spherical_contraction(positions: torch.Tensor) -> torch.Tensor:
 class _CauchyLoss(torch.autograd.Function):
     @staticmethod
     def forward(ctx: Any, input: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+        input = input.contiguous()
+        target = target.contiguous()
         loss = _C.cauchy_loss_cuda(input, target)
         ctx.save_for_backward(input, target)
         ctx.set_materialize_grads(False)
