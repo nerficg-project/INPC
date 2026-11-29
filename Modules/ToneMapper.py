@@ -43,12 +43,14 @@ class ToneMapper(torch.nn.Module):
         self.register_parameter('exposure_params', torch.nn.Parameter(exposure_params))
 
     def apply_exposure(self, image: torch.Tensor, view_idx: int) -> torch.Tensor:
-        """Apply exposure correction to the image."""
-        return image * torch.exp2(-self.exposure_params[view_idx])
+        """Apply exposure correction to the image, novel views with frame index -1 use the median exposure."""
+        exposure = self.exposure_params[view_idx] if view_idx != -1 else self.exposure_params.median()
+        return image * torch.exp2(-exposure)
 
     def unapply_exposure(self, image: torch.Tensor, view_idx: int) -> torch.Tensor:
         """Inverse of apply_exposure."""
-        return image * torch.exp2(self.exposure_params[view_idx].to(image.device, image.dtype))
+        exposure = self.exposure_params[view_idx] if view_idx != -1 else self.exposure_params.median()
+        return image * torch.exp2(exposure.to(image.device, image.dtype))
 
     def apply_response(self, image: torch.Tensor) -> torch.Tensor:
         """Apply response correction to the image."""
@@ -144,11 +146,11 @@ class ToneMapper(torch.nn.Module):
     def inverse_forward(self, image: torch.Tensor, view: View) -> torch.Tensor:
         """Apply inverse tone mapping to the input image."""
         image = self.unapply_response(image)
-        image = self.unapply_exposure(image, view.global_frame_idx)  # TODO: handle invalid/unseen global_frame_idx
+        image = self.unapply_exposure(image, view.global_frame_idx)
         return image
 
     def forward(self, image: torch.Tensor, view: View) -> torch.Tensor:
         """Apply tone mapping to the input image."""
-        image = self.apply_exposure(image, view.global_frame_idx)  # TODO: handle invalid/unseen global_frame_idx
+        image = self.apply_exposure(image, view.global_frame_idx)
         image = self.apply_response(image)
         return image
