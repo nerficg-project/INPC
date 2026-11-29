@@ -12,6 +12,7 @@ from Datasets.utils import tensor_to_string, View
 from Methods.INPC.utils import compute_halton_coords
 from Methods.INPC.INPCCudaBackend import ProbabilityFieldSampler, compute_viewpoint_weights
 from CudaUtils.MortonEncoding import morton_encode
+from CudaUtils.MultinomialSampling import multinomial
 
 
 class ProbabilityField(torch.nn.Module):
@@ -43,7 +44,7 @@ class ProbabilityField(torch.nn.Module):
         """Generate sample positions from the octree."""
         # compute weights
         weights = self.get_current_weights(view)
-        indices = torch.multinomial(weights, n_samples, replacement=True)
+        indices = multinomial(weights, n_samples)
         samples = self.leaf_centers[indices]
         # add random offset
         samples.add_(torch.rand_like(samples).sub_(0.5).mul_(self.initial_cell_size / 2 ** self.leaf_levels[indices, None]))
@@ -70,7 +71,7 @@ class ProbabilityField(torch.nn.Module):
 
     def rejection_sample(self, n_samples: int, weights: torch.Tensor, view: View) -> tuple[torch.Tensor, torch.Tensor]:
         """Re-sample positions with given weights. Used to avoid recursion when including cell corners."""
-        indices = torch.multinomial(weights, n_samples, replacement=True)
+        indices = multinomial(weights, n_samples)
         samples = self.leaf_centers[indices]
         # add random offset
         samples.add_(torch.rand_like(samples).sub_(0.5).mul_(self.initial_cell_size / 2 ** self.leaf_levels[indices, None]))
@@ -128,7 +129,7 @@ class ProbabilityField(torch.nn.Module):
             weights = torch.zeros_like(self.leaf_weights)
             for view in Logger.log_progress(self.training_views, desc='computing global sampling weights', leave=False):
                 weights = torch.maximum(self.get_current_weights(view), weights)
-        indices = torch.multinomial(weights, n_samples, replacement=True)
+        indices = multinomial(weights, n_samples)
         counts = torch.bincount(indices, minlength=weights.shape[0])
         cell_indices_samples = torch.arange(weights.shape[0], dtype=torch.int32, device=weights.device).repeat_interleave(counts)
         halton_coords = compute_halton_coords(counts, cell_indices_samples)
