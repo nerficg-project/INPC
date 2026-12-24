@@ -125,9 +125,9 @@ If you use this code for your research projects, please consider a citation:
 @inproceedings{hahlbohm2025inpc,
   title     = {{INPC}: Implicit Neural Point Clouds for Radiance Field Rendering},
   author    = {Hahlbohm, Florian and Franke, Linus and Kappel, Moritz and Castillo, Susana and Eisemann, Martin and Stamminger, Marc and Magnor, Marcus},
-  booktitle = {International Conference on 3D Vision},
+  booktitle = {International Conference on 3D Vision (3DV)},
   year      = {2025},
-  page      = {168--178},
+  pages     = {168--178},
   doi       = {10.1109/3DV66043.2025.00021},
   url       = {https://fhahlbohm.github.io/inpc/}
 }
