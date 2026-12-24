@@ -16,7 +16,7 @@ You can find more details about the method and our experiments in our papers:
 
 > __A Bag of Tricks for Efficient Implicit Neural Point Clouds__  
 > [Florian Hahlbohm](https://fhahlbohm.github.io), [Linus Franke](https://lfranke.github.io/), [Leon Overkämping](https://orcid.org/0009-0001-7756-6702), [Paula Wespe](https://orcid.org/0009-0007-2477-2725), [Susana Castillo](https://graphics.tu-bs.de/people/castillo), [Martin Eisemann](https://graphics.tu-bs.de/people/eisemann), [Marcus Magnor](https://graphics.tu-bs.de/people/magnor)  
- _Vision, Modeling and Visualization (VMV), September 2025_  
+ _Vision, Modeling, and Visualization (VMV), September 2025_  
 > __[Project page](https://fhahlbohm.github.io/inpc_v2/)&nbsp;| [Paper](http://arxiv.org/abs/2508.19140)__
 
 This repository contains the combined implementation of both papers. For the reference implementation of the original
@@ -129,7 +129,7 @@ If you use this code for your research projects, please consider a citation:
   author    = {Hahlbohm, Florian and Franke, Linus and Kappel, Moritz and Castillo, Susana and Eisemann, Martin and Stamminger, Marc and Magnor, Marcus},
   booktitle = {International Conference on 3D Vision (3DV)},
   year      = {2025},
-  page      = {168--178},
+  pages     = {168--178},
   doi       = {10.1109/3DV66043.2025.00021},
   url       = {https://fhahlbohm.github.io/inpc/}
 }
@@ -138,7 +138,7 @@ If you use this code for your research projects, please consider a citation:
 @inproceedings{hahlbohm2025inpcv2,
   title     = {A Bag of Tricks for Efficient Implicit Neural Point Clouds},
   author    = {Hahlbohm, Florian and Franke, Linus and Overkämping, Leon and Wespe, Paula and Castillo, Susana and Eisemann, Martin and Magnor, Marcus},
-  booktitle = {Vision, Modeling and Visualization (VMV)},
+  booktitle = {Vision, Modeling, and Visualization (VMV)},
   year      = {2025},
   doi       = {10.2312/vmv.20251229},
   url       = {https://fhahlbohm.github.io/inpc_v2/}
